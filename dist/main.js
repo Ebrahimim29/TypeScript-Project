@@ -1,12 +1,10 @@
-import { getPostService } from "./services";
-console.log("Hello My Friends...");
+import { getOnePostService, getPostService } from "./services";
 const getPosts = async () => {
-    const res = await getPostService();
-    const posts = await res.json();
-    // console.log(posts); 
+    const res = await getOnePostService(1);
+    const post = await res.json();
     const rootElem = document.getElementById("root");
     if (rootElem) {
-        rootElem.innerHTML = posts[0].body;
+        rootElem.innerHTML = post.title;
     }
 };
 setTimeout(() => {
